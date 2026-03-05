@@ -1,0 +1,1712 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Find LMIA-supportive job opportunities in Canada. Search and filter listings, save favorites, and learn how the LMIA process works." />
+    <meta property="og:title" content="LMIA Job Finder (Canada)" />
+    <meta property="og:description" content="Search LMIA-supportive jobs in Canada. Save favorites. Learn the process and avoid scams." />
+    <meta property="og:type" content="website" />
+    <title>LMIA Job Finder (Canada)</title>
+    <style>
+      :root{
+        --bg: #0b1020;
+        --bg2: #0f1730;
+        --panel: rgba(255,255,255,.08);
+        --panel2: rgba(255,255,255,.12);
+        --text: rgba(255,255,255,.92);
+        --muted: rgba(255,255,255,.72);
+        --faint: rgba(255,255,255,.55);
+        --border: rgba(255,255,255,.14);
+        --shadow: 0 16px 60px rgba(0,0,0,.35);
+        --brand: #6ee7ff;
+        --brand2:#a78bfa;
+        --good:#34d399;
+        --warn:#fbbf24;
+        --bad:#fb7185;
+        --focus: #93c5fd;
+        --radius: 18px;
+        --radius2: 14px;
+        --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono","Courier New", monospace;
+        --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      }
+      @media (prefers-color-scheme: light){
+        :root{
+          --bg: #f7f8fc;
+          --bg2:#eef2ff;
+          --panel: rgba(3, 7, 18, .06);
+          --panel2: rgba(3, 7, 18, .09);
+          --text: rgba(3, 7, 18, .92);
+          --muted: rgba(3, 7, 18, .72);
+          --faint: rgba(3, 7, 18, .55);
+          --border: rgba(3, 7, 18, .14);
+          --shadow: 0 16px 60px rgba(15, 23, 42, .18);
+          --brand: #0ea5e9;
+          --brand2:#7c3aed;
+          --focus:#2563eb;
+        }
+      }
+      *{ box-sizing:border-box; }
+      html, body{ height:100%; }
+      body{
+        margin:0;
+        font-family: var(--sans);
+        color: var(--text);
+        background:
+          radial-gradient(1200px 700px at 15% 10%, rgba(110,231,255,.22), transparent 60%),
+          radial-gradient(900px 650px at 80% 20%, rgba(167,139,250,.22), transparent 60%),
+          radial-gradient(1100px 900px at 50% 100%, rgba(52,211,153,.10), transparent 55%),
+          linear-gradient(180deg, var(--bg), var(--bg2));
+      }
+      a{ color: inherit; }
+      .wrap{ max-width: 1120px; margin: 0 auto; padding: 24px; }
+      .topbar{
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(16px);
+        background: color-mix(in oklab, var(--bg) 72%, transparent);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar .wrap{
+        display:flex;
+        align-items:center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-top: 14px;
+        padding-bottom: 14px;
+      }
+      .brand{
+        display:flex;
+        align-items:center;
+        gap: 12px;
+        text-decoration:none;
+      }
+      .logo{
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        background:
+          radial-gradient(10px 10px at 30% 35%, rgba(255,255,255,.9), rgba(255,255,255,0) 60%),
+          linear-gradient(135deg, var(--brand), var(--brand2));
+        box-shadow: 0 10px 30px rgba(0,0,0,.22);
+        border: 1px solid color-mix(in oklab, var(--brand) 35%, var(--border));
+      }
+      .brand h1{
+        font-size: 14px;
+        line-height: 1.1;
+        margin: 0;
+        letter-spacing: .2px;
+      }
+      .brand small{
+        display:block;
+        margin-top: 2px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      nav{
+        display:flex;
+        align-items:center;
+        gap: 12px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .pill{
+        display:inline-flex;
+        align-items:center;
+        justify-content:center;
+        gap: 8px;
+        padding: 9px 12px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+        text-decoration:none;
+        color: var(--muted);
+        font-size: 13px;
+        transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+        cursor:pointer;
+        user-select:none;
+      }
+      .pill:hover{
+        transform: translateY(-1px);
+        background: color-mix(in oklab, var(--panel2) 75%, transparent);
+        color: var(--text);
+        border-color: color-mix(in oklab, var(--border) 65%, var(--brand));
+      }
+      .pill:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible{
+        outline: 3px solid color-mix(in oklab, var(--focus) 50%, transparent);
+        outline-offset: 2px;
+      }
+      .pill.primary{
+        color: color-mix(in oklab, var(--text) 90%, white);
+        border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
+        background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 85%, transparent), color-mix(in oklab, var(--brand2) 80%, transparent));
+        box-shadow: 0 10px 30px rgba(0,0,0,.18);
+      }
+      .pill.primary:hover{
+        border-color: color-mix(in oklab, var(--brand) 68%, var(--brand2));
+      }
+      .hero{
+        padding-top: 26px;
+        padding-bottom: 18px;
+      }
+      .hero-grid{
+        display:grid;
+        grid-template-columns: 1.2fr .8fr;
+        gap: 18px;
+        align-items: stretch;
+      }
+      @media (max-width: 980px){
+        .hero-grid{ grid-template-columns: 1fr; }
+      }
+      .card{
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+        box-shadow: var(--shadow);
+      }
+      .hero-main{
+        padding: 22px 22px 18px;
+        overflow:hidden;
+        position:relative;
+      }
+      .hero-main::after{
+        content:"";
+        position:absolute;
+        inset:-2px;
+        background:
+          radial-gradient(420px 260px at 20% 10%, rgba(110,231,255,.22), transparent 60%),
+          radial-gradient(420px 260px at 82% 25%, rgba(167,139,250,.18), transparent 60%),
+          radial-gradient(520px 360px at 35% 120%, rgba(52,211,153,.10), transparent 55%);
+        pointer-events:none;
+        filter: blur(2px);
+      }
+      .hero-main > *{ position:relative; }
+      .kicker{
+        display:inline-flex;
+        gap: 10px;
+        align-items:center;
+        padding: 8px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel2) 60%, transparent);
+        color: var(--muted);
+        font-size: 13px;
+        max-width: 100%;
+      }
+      .kicker code{
+        font-family: var(--mono);
+        font-size: 12px;
+        padding: 2px 6px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+        color: var(--text);
+      }
+      h2{
+        margin: 14px 0 10px;
+        font-size: 34px;
+        line-height: 1.08;
+        letter-spacing: -0.6px;
+      }
+      @media (max-width: 520px){
+        h2{ font-size: 30px; }
+      }
+      .lede{
+        margin: 0 0 14px;
+        color: var(--muted);
+        font-size: 15px;
+        line-height: 1.55;
+      }
+      .searchbar{
+        display:flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        padding: 12px;
+        border-radius: 16px;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel2) 60%, transparent);
+      }
+      .field{
+        flex: 1 1 260px;
+        display:flex;
+        align-items:center;
+        gap: 10px;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel) 72%, transparent);
+      }
+      .field svg{ flex: 0 0 auto; opacity: .85; }
+      .field input{
+        width: 100%;
+        border: none;
+        background: transparent;
+        color: var(--text);
+        font-size: 14px;
+        outline: none;
+      }
+      .field input::placeholder{ color: var(--faint); }
+      .mini{
+        display:flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 10px;
+      }
+      .badges{ display:flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+      .badge{
+        display:inline-flex;
+        align-items:center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .badge strong{ color: var(--text); font-weight: 600; }
+      .hero-side{ padding: 18px; }
+      .side-title{
+        display:flex;
+        align-items:center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .side-title h3{ margin: 0; font-size: 15px; letter-spacing: -0.2px; }
+      .side-title .tiny{ color: var(--muted); font-size: 12px; }
+      .checklist{ margin: 12px 0 0; padding: 0; list-style:none; display:grid; gap: 10px; }
+      .check{
+        display:flex;
+        gap: 10px;
+        align-items:flex-start;
+        padding: 10px 10px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+      }
+      .dot{
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: color-mix(in oklab, var(--good) 70%, transparent);
+        border: 1px solid color-mix(in oklab, var(--good) 45%, var(--border));
+        margin-top: 1px;
+        flex: 0 0 auto;
+        box-shadow: 0 8px 20px rgba(52,211,153,.12);
+      }
+      .check p{ margin: 0; color: var(--muted); font-size: 13px; line-height: 1.45; }
+      .check p strong{ color: var(--text); }
+      section{ scroll-margin-top: 80px; }
+      .content{ padding-top: 18px; padding-bottom: 56px; }
+      .grid2{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+      @media (max-width: 900px){
+        .grid2{ grid-template-columns: 1fr; }
+      }
+      .section-title{
+        display:flex;
+        align-items:flex-end;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 22px 0 12px;
+      }
+      .section-title h3{
+        margin: 0;
+        font-size: 18px;
+        letter-spacing: -0.3px;
+      }
+      .section-title p{
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .filters{
+        display:grid;
+        grid-template-columns: 1.2fr .8fr .8fr .6fr;
+        gap: 10px;
+        padding: 12px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+      }
+      @media (max-width: 980px){
+        .filters{ grid-template-columns: 1fr 1fr; }
+      }
+      @media (max-width: 560px){
+        .filters{ grid-template-columns: 1fr; }
+      }
+      .filters label{
+        display:grid;
+        gap: 6px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+      .filters select, .filters input{
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel2) 55%, transparent);
+        color: var(--text);
+        font-size: 14px;
+      }
+      .results{
+        margin-top: 12px;
+        display:grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 12px;
+      }
+      @media (max-width: 980px){ .results{ grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 620px){ .results{ grid-template-columns: 1fr; } }
+      .job{
+        padding: 14px 14px 12px;
+        border-radius: var(--radius2);
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel) 72%, transparent);
+        display:flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 166px;
+      }
+      .job-head{ display:flex; align-items:flex-start; justify-content: space-between; gap: 10px; }
+      .job h4{ margin: 0; font-size: 15px; letter-spacing: -0.2px; }
+      .job .company{ color: var(--muted); font-size: 13px; margin-top: 2px; }
+      .meta{ display:flex; flex-wrap: wrap; gap: 6px; }
+      .chip{
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: 999px;
+        padding: 5px 8px;
+        background: color-mix(in oklab, var(--panel2) 55%, transparent);
+        white-space: nowrap;
+      }
+      .chip strong{ color: var(--text); font-weight: 600; }
+      .job-actions{ margin-top: auto; display:flex; gap: 8px; }
+      button{
+        border: 1px solid var(--border);
+        background: color-mix(in oklab, var(--panel2) 55%, transparent);
+        color: var(--text);
+        border-radius: 14px;
+        padding: 10px 12px;
+        font-size: 13px;
+        cursor:pointer;
+        transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      }
+      button:hover{
+        transform: translateY(-1px);
+        background: color-mix(in oklab, var(--panel2) 72%, transparent);
+        border-color: color-mix(in oklab, var(--border) 60%, var(--brand));
+      }
+      button.primary{
+        border-color: color-mix(in oklab, var(--brand) 55%, var(--border));
+        background: linear-gradient(135deg, color-mix(in oklab, var(--brand) 80%, transparent), color-mix(in oklab, var(--brand2) 75%, transparent));
+      }
+      button.ghost{
+        background: transparent;
+      }
+      button.danger{
+        border-color: color-mix(in oklab, var(--bad) 55%, var(--border));
+      }
+      .note{
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .resource{
+        padding: 16px;
+      }
+      .resource h4{ margin: 0 0 6px; font-size: 15px; }
+      .resource p{ margin: 0; color: var(--muted); font-size: 13px; line-height: 1.55; }
+      .resource ul{ margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+      .two-cols{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        margin-top: 10px;
+      }
+      @media (max-width: 900px){ .two-cols{ grid-template-columns: 1fr; } }
+      .faq{
+        padding: 16px;
+      }
+      details{
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: color-mix(in oklab, var(--panel) 72%, transparent);
+        padding: 12px 12px;
+      }
+      details + details{ margin-top: 10px; }
+      summary{
+        cursor:pointer;
+        font-weight: 600;
+        color: var(--text);
+      }
+      details p{
+        margin: 10px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .contact{
+        padding: 16px;
+      }
+      .contact form{
+        display:grid;
+        gap: 10px;
+        margin-top: 8px;
+      }
+      textarea{
+        resize: vertical;
+        min-height: 110px;
+      }
+      .row{
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 680px){ .row{ grid-template-columns: 1fr; } }
+      footer{
+        margin-top: 26px;
+        padding: 18px 0 22px;
+        border-top: 1px solid var(--border);
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .footer-grid{
+        display:grid;
+        grid-template-columns: 1fr auto;
+        gap: 12px;
+        align-items: start;
+      }
+      @media (max-width: 760px){ .footer-grid{ grid-template-columns: 1fr; } }
+      .toast{
+        position: fixed;
+        bottom: 16px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 50;
+        background: color-mix(in oklab, var(--bg) 50%, black 20%);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        border-radius: 999px;
+        padding: 10px 14px;
+        color: var(--text);
+        font-size: 13px;
+        display:none;
+        max-width: min(720px, calc(100vw - 24px));
+      }
+      .toast.show{ display:block; }
+      dialog{
+        border: none;
+        border-radius: 18px;
+        padding: 0;
+        width: min(760px, calc(100vw - 22px));
+        box-shadow: var(--shadow);
+        background: color-mix(in oklab, var(--bg) 90%, black 10%);
+        color: var(--text);
+      }
+      dialog::backdrop{
+        background: rgba(0,0,0,.55);
+        backdrop-filter: blur(2px);
+      }
+      .modal{
+        padding: 16px;
+      }
+      .modal-top{
+        display:flex;
+        align-items:flex-start;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .modal h3{ margin: 0; font-size: 18px; letter-spacing: -0.2px; }
+      .modal .muted{ margin-top: 4px; color: var(--muted); font-size: 13px; }
+      .modal .grid{
+        margin-top: 12px;
+        display:grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      @media (max-width: 700px){ .modal .grid{ grid-template-columns: 1fr; } }
+      .kv{
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+        padding: 10px 12px;
+      }
+      .kv .k{ color: var(--muted); font-size: 12px; }
+      .kv .v{ margin-top: 4px; font-size: 14px; }
+      .modal .desc{
+        margin-top: 12px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: color-mix(in oklab, var(--panel) 70%, transparent);
+        padding: 10px 12px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+      }
+      .modal .actions{
+        display:flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: space-between;
+        align-items:center;
+        margin-top: 12px;
+      }
+      .muted-link{
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 1px dashed color-mix(in oklab, var(--muted) 55%, transparent);
+      }
+      .muted-link:hover{ color: var(--text); border-bottom-color: color-mix(in oklab, var(--text) 55%, transparent); }
+      .split{
+        display:flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items:center;
+      }
+      .sr-only{
+        position:absolute;
+        width:1px;
+        height:1px;
+        padding:0;
+        margin:-1px;
+        overflow:hidden;
+        clip:rect(0,0,0,0);
+        white-space:nowrap;
+        border:0;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap">
+        <a class="brand" href="#jobs" aria-label="LMIA Job Finder Home">
+          <div class="logo" aria-hidden="true"></div>
+          <div>
+            <h1><span data-i18n="brandTitle">LMIA Job Finder</span></h1>
+            <small><span data-i18n="brandSubtitle">Canada • Foreign workers</span></small>
+          </div>
+        </a>
+        <nav aria-label="Primary">
+          <a class="pill" href="#jobs" data-i18n="navJobs">Jobs</a>
+          <a class="pill" href="#how" data-i18n="navHow">How it works</a>
+          <a class="pill" href="#resources" data-i18n="navResources">Resources</a>
+          <a class="pill" href="#faq" data-i18n="navFaq">FAQ</a>
+          <a class="pill" href="#contact" data-i18n="navContact">Contact</a>
+          <button class="pill" id="langBtn" type="button" aria-label="Language toggle">EN/KO</button>
+          <button class="pill primary" id="viewSavedBtn" type="button" data-i18n="viewSaved">Saved</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <section class="hero" id="top">
+        <div class="hero-grid">
+          <div class="card hero-main">
+            <div class="kicker">
+              <code>LMIA</code>
+              <span data-i18n="kicker">Search LMIA-supportive roles and keep your shortlist organized.</span>
+            </div>
+            <h2 data-i18n="heroTitle">Find LMIA-friendly jobs in Canada—faster and safer.</h2>
+            <p class="lede" data-i18n="heroLede">
+              Use targeted search + filters, save favorites to your browser, and follow a clear checklist to avoid scams and wasted time.
+              This is a planning and discovery tool (not a government site).
+            </p>
+
+            <div class="searchbar" aria-label="Quick search">
+              <div class="field" title="Search by role, company, city, NOC, keywords">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z" stroke="currentColor" stroke-width="1.8" opacity=".9"/>
+                  <path d="M16.5 16.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <label class="sr-only" for="q">Search</label>
+                <input id="q" type="search" placeholder="e.g. Cook, Caregiver, NOC 63200, Toronto, Alberta…" />
+              </div>
+              <button class="primary" id="searchBtn" type="button" data-i18n="searchBtn">Search</button>
+              <button class="ghost" id="resetBtn" type="button" data-i18n="resetBtn">Reset</button>
+            </div>
+
+            <div class="mini">
+              <div class="badges" aria-label="Quick stats">
+                <span class="badge"><strong id="statCount">0</strong> <span data-i18n="statResults">results</span></span>
+                <span class="badge"><strong id="statSaved">0</strong> <span data-i18n="statSaved">saved</span></span>
+                <span class="badge"><strong id="statUpdated">—</strong> <span data-i18n="statUpdated">updated</span></span>
+              </div>
+              <div class="split">
+                <span class="badge"><span data-i18n="disclaimerBadge">Not legal advice</span></span>
+                <a class="pill" href="#resources" data-i18n="getChecklist">Get checklist</a>
+              </div>
+            </div>
+            <p class="note" data-i18n="heroNote">
+              Tip: “LMIA” is an employer-driven process. Your best chances come from (1) strong fit + (2) clean documentation + (3) employer readiness.
+            </p>
+          </div>
+
+          <aside class="card hero-side" aria-label="Safety checklist">
+            <div class="side-title">
+              <h3 data-i18n="safetyTitle">Fast anti-scam checklist</h3>
+              <div class="tiny" data-i18n="safetyTiny">Use this before you pay anyone.</div>
+            </div>
+            <ul class="checklist">
+              <li class="check">
+                <div class="dot" aria-hidden="true"></div>
+                <p><strong data-i18n="scam1t">Never pay for a job offer.</strong> <span data-i18n="scam1b">Recruitment fees for workers are illegal in many provinces.</span></p>
+              </li>
+              <li class="check">
+                <div class="dot" aria-hidden="true"></div>
+                <p><strong data-i18n="scam2t">Verify the employer.</strong> <span data-i18n="scam2b">Check business name, address, website, and a real interviewer.</span></p>
+              </li>
+              <li class="check">
+                <div class="dot" aria-hidden="true"></div>
+                <p><strong data-i18n="scam3t">Ask about the pathway.</strong> <span data-i18n="scam3b">LMIA/Work Permit steps, timeline, and who pays government fees.</span></p>
+              </li>
+              <li class="check">
+                <div class="dot" aria-hidden="true"></div>
+                <p><strong data-i18n="scam4t">Keep control of your passport.</strong> <span data-i18n="scam4b">No legitimate employer/agency should keep it.</span></p>
+              </li>
+            </ul>
+            <p class="note" data-i18n="safetyNote">
+              If you want, I can customize this page with your company name, logo, brand colors, and a real job feed/API later.
+            </p>
+          </aside>
+        </div>
+      </section>
+
+      <section class="content" id="jobs" aria-label="Jobs">
+        <div class="section-title">
+          <div>
+            <h3 data-i18n="jobsTitle">Job board (demo listings)</h3>
+            <p data-i18n="jobsSubtitle">Search and filter. Save the roles you want to apply for.</p>
+          </div>
+          <div class="split">
+            <span class="badge"><span data-i18n="dataNote">Data is sample/demo</span></span>
+            <button class="pill" id="exportSavedBtn" type="button" data-i18n="exportSaved">Export saved</button>
+          </div>
+        </div>
+
+        <div class="filters" aria-label="Filters">
+          <label>
+            <span data-i18n="fProvince">Province</span>
+            <select id="province">
+              <option value="" data-i18n="any">Any</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="fCategory">Category</span>
+            <select id="category">
+              <option value="" data-i18n="any">Any</option>
+            </select>
+          </label>
+          <label>
+            <span data-i18n="fMinPay">Min pay (CAD/hour)</span>
+            <input id="minPay" type="number" min="0" step="1" placeholder="e.g. 20" />
+          </label>
+          <label>
+            <span data-i18n="fRemote">Work style</span>
+            <select id="style">
+              <option value="" data-i18n="any">Any</option>
+              <option value="On-site" data-i18n="styleOnsite">On-site</option>
+              <option value="Hybrid" data-i18n="styleHybrid">Hybrid</option>
+              <option value="Remote" data-i18n="styleRemote">Remote</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="results" id="results" aria-live="polite"></div>
+        <p class="note" data-i18n="jobsNote">
+          Want this to be “real”? Tell me where listings come from (sheet, Airtable, API, partner employers). I can connect it later.
+        </p>
+      </section>
+
+      <section class="content" id="how" aria-label="How it works">
+        <div class="section-title">
+          <div>
+            <h3 data-i18n="howTitle">How LMIA job search usually works</h3>
+            <p data-i18n="howSubtitle">A simple, practical flow (varies by program and situation).</p>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card resource">
+            <h4 data-i18n="howCard1t">1) Target roles & provinces</h4>
+            <p data-i18n="howCard1b">Pick a realistic role, align your resume, and focus on provinces where demand is strong for your occupation.</p>
+            <ul>
+              <li data-i18n="howCard1l1">Use NOC codes where possible.</li>
+              <li data-i18n="howCard1l2">Create a “skills proof” folder (certs, references, portfolios).</li>
+              <li data-i18n="howCard1l3">Avoid sending the same generic resume everywhere.</li>
+            </ul>
+          </div>
+          <div class="card resource">
+            <h4 data-i18n="howCard2t">2) Employer readiness matters</h4>
+            <p data-i18n="howCard2b">LMIA is employer-driven. Many employers won’t do it unless you are a strong fit and paperwork is clear.</p>
+            <ul>
+              <li data-i18n="howCard2l1">Ask if they’ve supported LMIA before.</li>
+              <li data-i18n="howCard2l2">Clarify job duties, wage, location, and start date.</li>
+              <li data-i18n="howCard2l3">Be transparent about your current status.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <div class="card resource">
+            <h4 data-i18n="howCard3t">3) Application package</h4>
+            <p data-i18n="howCard3b">A clean package reduces back-and-forth and builds trust quickly.</p>
+            <ul>
+              <li data-i18n="howCard3l1">Resume in Canadian format + tailored cover letter.</li>
+              <li data-i18n="howCard3l2">Short “LMIA readiness” one-pager (who you are, why you fit, timeline).</li>
+              <li data-i18n="howCard3l3">Professional email + LinkedIn.</li>
+            </ul>
+          </div>
+          <div class="card resource">
+            <h4 data-i18n="howCard4t">4) Keep a pipeline</h4>
+            <p data-i18n="howCard4b">Track where you applied, follow up, and keep improving. This page lets you save roles and export your shortlist.</p>
+            <ul>
+              <li data-i18n="howCard4l1">Follow up respectfully after 5–7 days.</li>
+              <li data-i18n="howCard4l2">Save good roles and compare requirements.</li>
+              <li data-i18n="howCard4l3">Use the anti-scam checklist every time.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="resources" aria-label="Resources">
+        <div class="section-title">
+          <div>
+            <h3 data-i18n="resTitle">Resources you can add (starter kit)</h3>
+            <p data-i18n="resSubtitle">These sections are written to be safe and practical, without pretending to be official advice.</p>
+          </div>
+        </div>
+        <div class="grid2">
+          <div class="card resource">
+            <h4 data-i18n="res1t">Scam prevention</h4>
+            <p data-i18n="res1b">Common red flags and what to ask in the first call.</p>
+            <div class="two-cols">
+              <div class="kv">
+                <div class="k" data-i18n="resRedFlags">Red flags</div>
+                <div class="v" data-i18n="resRedFlagsV">Upfront “placement fee”, pressure to pay today, no real address, no interview.</div>
+              </div>
+              <div class="kv">
+                <div class="k" data-i18n="resGoodSigns">Good signs</div>
+                <div class="v" data-i18n="resGoodSignsV">Clear job duties, market wage, realistic timeline, official email domain.</div>
+              </div>
+            </div>
+          </div>
+          <div class="card resource">
+            <h4 data-i18n="res2t">Resume + outreach templates</h4>
+            <p data-i18n="res2b">Add your own templates later. This is where you can put downloadable PDFs and examples.</p>
+            <ul>
+              <li data-i18n="res2l1">Canadian-style resume checklist</li>
+              <li data-i18n="res2l2">Follow-up email scripts</li>
+              <li data-i18n="res2l3">“LMIA readiness” one-pager template</li>
+            </ul>
+          </div>
+        </div>
+        <div class="grid2" style="margin-top:12px">
+          <div class="card resource">
+            <h4 data-i18n="res3t">Province quick notes</h4>
+            <p data-i18n="res3b">Use this box to explain where your service focuses (e.g., AB/ON/BC) and why.</p>
+            <ul>
+              <li data-i18n="res3l1">Alberta: hospitality, trades, logistics (varies).</li>
+              <li data-i18n="res3l2">Ontario: GTA service roles, healthcare support (varies).</li>
+              <li data-i18n="res3l3">BC: tourism/hospitality, care roles (varies).</li>
+            </ul>
+          </div>
+          <div class="card resource">
+            <h4 data-i18n="res4t">Newsletter (optional)</h4>
+            <p data-i18n="res4b">In a real version, connect this to Mailchimp/Brevo. In this demo, it just stores locally.</p>
+            <div class="row" style="margin-top:10px">
+              <label style="display:grid;gap:6px;color:var(--muted);font-size:12px">
+                <span data-i18n="email">Email</span>
+                <input id="newsletterEmail" type="email" placeholder="name@example.com" />
+              </label>
+              <div style="display:flex;align-items:end;gap:10px">
+                <button class="primary" id="newsletterBtn" type="button" data-i18n="subscribe">Subscribe</button>
+                <button class="ghost" id="clearNewsletterBtn" type="button" data-i18n="clear">Clear</button>
+              </div>
+            </div>
+            <p class="note" data-i18n="newsletterNote">Privacy note: this demo stores your email only in your browser (localStorage).</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content" id="faq" aria-label="FAQ">
+        <div class="section-title">
+          <div>
+            <h3 data-i18n="faqTitle">FAQ</h3>
+            <p data-i18n="faqSubtitle">Short answers to common questions (general info only).</p>
+          </div>
+        </div>
+        <div class="card faq">
+          <details>
+            <summary data-i18n="faq1q">Is this an official government website?</summary>
+            <p data-i18n="faq1a">No. This is a planning and discovery page meant to help you organize your search and avoid scams. Always verify information with official sources and qualified professionals.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq2q">Can you guarantee an LMIA or work permit?</summary>
+            <p data-i18n="faq2a">No one can guarantee approvals. Outcomes depend on employer eligibility, the role, wages, recruitment steps, documentation, and government decisions.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq3q">Should I pay a recruiter for an LMIA job?</summary>
+            <p data-i18n="faq3a">Be extremely cautious. Paying for a job offer is a major red flag. Rules differ by province; if you suspect wrongdoing, do not pay and seek advice from official provincial resources.</p>
+          </details>
+          <details>
+            <summary data-i18n="faq4q">Can I customize this website for my service/company?</summary>
+            <p data-i18n="faq4a">Yes. You can change brand name, colors, add a real job feed, add a lead form that emails you, and publish it to a domain.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="content" id="contact" aria-label="Contact">
+        <div class="section-title">
+          <div>
+            <h3 data-i18n="contactTitle">Contact</h3>
+            <p data-i18n="contactSubtitle">In this demo, the form doesn’t send email—use it as UI for now.</p>
+          </div>
+        </div>
+        <div class="card contact">
+          <div class="row">
+            <div class="kv">
+              <div class="k" data-i18n="contactBoxT">What to include</div>
+              <div class="v" style="color:var(--muted);font-size:13px;line-height:1.6" data-i18n="contactBoxB">
+                Desired role, city/province, your status, experience years, and your earliest start date.
+              </div>
+            </div>
+            <div class="kv">
+              <div class="k" data-i18n="contactBox2T">Response time</div>
+              <div class="v" style="color:var(--muted);font-size:13px;line-height:1.6" data-i18n="contactBox2B">
+                Set expectations here (e.g., 24–48 hours). Add WhatsApp/WeChat later if needed.
+              </div>
+            </div>
+          </div>
+          <form id="contactForm">
+            <div class="row">
+              <label style="display:grid;gap:6px;color:var(--muted);font-size:12px">
+                <span data-i18n="name">Name</span>
+                <input id="name" required placeholder="Your name" />
+              </label>
+              <label style="display:grid;gap:6px;color:var(--muted);font-size:12px">
+                <span data-i18n="email">Email</span>
+                <input id="email" type="email" required placeholder="name@example.com" />
+              </label>
+            </div>
+            <label style="display:grid;gap:6px;color:var(--muted);font-size:12px">
+              <span data-i18n="message">Message</span>
+              <textarea id="message" required placeholder="Role, province, experience, availability…"></textarea>
+            </label>
+            <div class="split">
+              <button class="primary" type="submit" data-i18n="send">Save message (demo)</button>
+              <button class="danger" id="clearMessagesBtn" type="button" data-i18n="clearSavedMessages">Clear saved messages</button>
+            </div>
+            <p class="note" data-i18n="contactNote">Demo behavior: messages are stored only in your browser (localStorage), so you can test the UX without a backend.</p>
+          </form>
+        </div>
+      </section>
+
+      <footer>
+        <div class="footer-grid">
+          <div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+              <span class="badge"><strong data-i18n="footerBadge">Demo site</strong></span>
+              <span class="badge"><span data-i18n="footerBadge2">Replace with your brand</span></span>
+            </div>
+            <p style="margin:10px 0 0" data-i18n="footerText">
+              This page is for general information and planning only. It is not legal advice and not affiliated with the Government of Canada.
+              Always verify with official sources and qualified professionals.
+            </p>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end">
+            <a class="pill" href="#top" data-i18n="backToTop">Back to top</a>
+            <button class="pill" id="wipeBtn" type="button" data-i18n="wipeLocal">Wipe local data</button>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <dialog id="jobDialog" aria-label="Job details">
+      <div class="modal">
+        <div class="modal-top">
+          <div>
+            <h3 id="modalTitle">—</h3>
+            <div class="muted" id="modalCompany">—</div>
+          </div>
+          <button class="pill" id="closeModalBtn" type="button" aria-label="Close">Close</button>
+        </div>
+        <div class="grid" id="modalGrid"></div>
+        <div class="desc" id="modalDesc"></div>
+        <div class="actions">
+          <div class="split">
+            <button class="primary" id="modalSaveBtn" type="button">Save</button>
+            <button class="ghost" id="modalCopyBtn" type="button">Copy summary</button>
+          </div>
+          <a class="muted-link" id="modalLink" href="#" target="_blank" rel="noreferrer">Open external listing</a>
+        </div>
+      </div>
+    </dialog>
+
+    <script>
+      const JOBS = [
+        {
+          id: "lmia-001",
+          title: "Cook (NOC 63200)",
+          company: "Maple Leaf Bistro",
+          city: "Calgary",
+          province: "AB",
+          category: "Hospitality",
+          pay: 22,
+          style: "On-site",
+          lmia: "Potentially supportive",
+          posted: "2026-03-01",
+          link: "https://example.com/jobs/lmia-001",
+          summary: "Busy casual dining. Experience with grill + prep. Weekend availability.",
+          notes: "Ask about schedule, overtime policy, and whether they have supported LMIA before."
+        },
+        {
+          id: "lmia-002",
+          title: "Home Support Worker (Caregiver)",
+          company: "North Star Care",
+          city: "Surrey",
+          province: "BC",
+          category: "Healthcare Support",
+          pay: 23,
+          style: "On-site",
+          lmia: "Potentially supportive",
+          posted: "2026-02-27",
+          link: "https://example.com/jobs/lmia-002",
+          summary: "In-home support. Requires empathy, references, and flexible availability.",
+          notes: "Clarify duties, mileage reimbursement, and safety policies."
+        },
+        {
+          id: "lmia-003",
+          title: "Food Counter Attendant",
+          company: "Snowy Donuts",
+          city: "Edmonton",
+          province: "AB",
+          category: "Hospitality",
+          pay: 18,
+          style: "On-site",
+          lmia: "Unknown",
+          posted: "2026-02-25",
+          link: "https://example.com/jobs/lmia-003",
+          summary: "Front-of-house, fast pace. Customer service focus.",
+          notes: "Never pay for placement. Verify business address and interviewer."
+        },
+        {
+          id: "lmia-004",
+          title: "Truck Driver (Class 1)",
+          company: "Prairie Logistics",
+          city: "Regina",
+          province: "SK",
+          category: "Logistics",
+          pay: 30,
+          style: "On-site",
+          lmia: "Potentially supportive",
+          posted: "2026-02-20",
+          link: "https://example.com/jobs/lmia-004",
+          summary: "Long-haul. Safety-first culture. Must meet licensing requirements.",
+          notes: "Confirm routes, home time, and pay structure (per mile vs hourly)."
+        },
+        {
+          id: "lmia-005",
+          title: "Construction Labourer",
+          company: "TrueNorth Builders",
+          city: "Ottawa",
+          province: "ON",
+          category: "Trades",
+          pay: 24,
+          style: "On-site",
+          lmia: "Unknown",
+          posted: "2026-02-18",
+          link: "https://example.com/jobs/lmia-005",
+          summary: "General site support. Reliable attendance and safety mindset.",
+          notes: "Ask about WHMIS/first aid requirements and long-term hours."
+        },
+        {
+          id: "lmia-006",
+          title: "Administrative Assistant (Entry)",
+          company: "Harbor Accounting",
+          city: "Toronto",
+          province: "ON",
+          category: "Office",
+          pay: 21,
+          style: "Hybrid",
+          lmia: "Unlikely (role-dependent)",
+          posted: "2026-02-16",
+          link: "https://example.com/jobs/lmia-006",
+          summary: "Client scheduling + docs. Strong English writing required.",
+          notes: "Roles with many local candidates may be harder for LMIA."
+        },
+        {
+          id: "lmia-007",
+          title: "Farm Worker (Seasonal)",
+          company: "Evergreen Farms",
+          city: "Leamington",
+          province: "ON",
+          category: "Agriculture",
+          pay: 19,
+          style: "On-site",
+          lmia: "Program-specific",
+          posted: "2026-02-14",
+          link: "https://example.com/jobs/lmia-007",
+          summary: "Seasonal work. Physical stamina required.",
+          notes: "Confirm housing details and contract terms in writing."
+        },
+        {
+          id: "lmia-008",
+          title: "Welder (Journeyperson)",
+          company: "Rocky Metalworks",
+          city: "Red Deer",
+          province: "AB",
+          category: "Trades",
+          pay: 36,
+          style: "On-site",
+          lmia: "Potentially supportive",
+          posted: "2026-02-10",
+          link: "https://example.com/jobs/lmia-008",
+          summary: "Shop welding + fabrication. Blueprint reading required.",
+          notes: "Bring portfolio photos and certs. Ask about ticket recognition."
+        }
+      ];
+
+      const i18n = {
+        en: {
+          brandTitle: "LMIA Job Finder",
+          brandSubtitle: "Canada • Foreign workers",
+          navJobs: "Jobs",
+          navHow: "How it works",
+          navResources: "Resources",
+          navFaq: "FAQ",
+          navContact: "Contact",
+          viewSaved: "Saved",
+          kicker: "Search LMIA-supportive roles and keep your shortlist organized.",
+          heroTitle: "Find LMIA-friendly jobs in Canada—faster and safer.",
+          heroLede: "Use targeted search + filters, save favorites to your browser, and follow a clear checklist to avoid scams and wasted time. This is a planning and discovery tool (not a government site).",
+          searchBtn: "Search",
+          resetBtn: "Reset",
+          statResults: "results",
+          statSaved: "saved",
+          statUpdated: "updated",
+          disclaimerBadge: "Not legal advice",
+          getChecklist: "Get checklist",
+          heroNote: "Tip: “LMIA” is an employer-driven process. Your best chances come from (1) strong fit + (2) clean documentation + (3) employer readiness.",
+          safetyTitle: "Fast anti-scam checklist",
+          safetyTiny: "Use this before you pay anyone.",
+          scam1t: "Never pay for a job offer.",
+          scam1b: "Recruitment fees for workers are illegal in many provinces.",
+          scam2t: "Verify the employer.",
+          scam2b: "Check business name, address, website, and a real interviewer.",
+          scam3t: "Ask about the pathway.",
+          scam3b: "LMIA/Work Permit steps, timeline, and who pays government fees.",
+          scam4t: "Keep control of your passport.",
+          scam4b: "No legitimate employer/agency should keep it.",
+          safetyNote: "If you want, I can customize this page with your company name, logo, brand colors, and a real job feed/API later.",
+          jobsTitle: "Job board (demo listings)",
+          jobsSubtitle: "Search and filter. Save the roles you want to apply for.",
+          dataNote: "Data is sample/demo",
+          exportSaved: "Export saved",
+          fProvince: "Province",
+          fCategory: "Category",
+          fMinPay: "Min pay (CAD/hour)",
+          fRemote: "Work style",
+          any: "Any",
+          styleOnsite: "On-site",
+          styleHybrid: "Hybrid",
+          styleRemote: "Remote",
+          jobsNote: "Want this to be “real”? Tell me where listings come from (sheet, Airtable, API, partner employers). I can connect it later.",
+          howTitle: "How LMIA job search usually works",
+          howSubtitle: "A simple, practical flow (varies by program and situation).",
+          howCard1t: "1) Target roles & provinces",
+          howCard1b: "Pick a realistic role, align your resume, and focus on provinces where demand is strong for your occupation.",
+          howCard1l1: "Use NOC codes where possible.",
+          howCard1l2: "Create a “skills proof” folder (certs, references, portfolios).",
+          howCard1l3: "Avoid sending the same generic resume everywhere.",
+          howCard2t: "2) Employer readiness matters",
+          howCard2b: "LMIA is employer-driven. Many employers won’t do it unless you are a strong fit and paperwork is clear.",
+          howCard2l1: "Ask if they’ve supported LMIA before.",
+          howCard2l2: "Clarify job duties, wage, location, and start date.",
+          howCard2l3: "Be transparent about your current status.",
+          howCard3t: "3) Application package",
+          howCard3b: "A clean package reduces back-and-forth and builds trust quickly.",
+          howCard3l1: "Resume in Canadian format + tailored cover letter.",
+          howCard3l2: "Short “LMIA readiness” one-pager (who you are, why you fit, timeline).",
+          howCard3l3: "Professional email + LinkedIn.",
+          howCard4t: "4) Keep a pipeline",
+          howCard4b: "Track where you applied, follow up, and keep improving. This page lets you save roles and export your shortlist.",
+          howCard4l1: "Follow up respectfully after 5–7 days.",
+          howCard4l2: "Save good roles and compare requirements.",
+          howCard4l3: "Use the anti-scam checklist every time.",
+          resTitle: "Resources you can add (starter kit)",
+          resSubtitle: "These sections are written to be safe and practical, without pretending to be official advice.",
+          res1t: "Scam prevention",
+          res1b: "Common red flags and what to ask in the first call.",
+          resRedFlags: "Red flags",
+          resRedFlagsV: "Upfront “placement fee”, pressure to pay today, no real address, no interview.",
+          resGoodSigns: "Good signs",
+          resGoodSignsV: "Clear job duties, market wage, realistic timeline, official email domain.",
+          res2t: "Resume + outreach templates",
+          res2b: "Add your own templates later. This is where you can put downloadable PDFs and examples.",
+          res2l1: "Canadian-style resume checklist",
+          res2l2: "Follow-up email scripts",
+          res2l3: "“LMIA readiness” one-pager template",
+          res3t: "Province quick notes",
+          res3b: "Use this box to explain where your service focuses (e.g., AB/ON/BC) and why.",
+          res3l1: "Alberta: hospitality, trades, logistics (varies).",
+          res3l2: "Ontario: GTA service roles, healthcare support (varies).",
+          res3l3: "BC: tourism/hospitality, care roles (varies).",
+          res4t: "Newsletter (optional)",
+          res4b: "In a real version, connect this to Mailchimp/Brevo. In this demo, it just stores locally.",
+          email: "Email",
+          subscribe: "Subscribe",
+          clear: "Clear",
+          newsletterNote: "Privacy note: this demo stores your email only in your browser (localStorage).",
+          faqTitle: "FAQ",
+          faqSubtitle: "Short answers to common questions (general info only).",
+          faq1q: "Is this an official government website?",
+          faq1a: "No. This is a planning and discovery page meant to help you organize your search and avoid scams. Always verify information with official sources and qualified professionals.",
+          faq2q: "Can you guarantee an LMIA or work permit?",
+          faq2a: "No one can guarantee approvals. Outcomes depend on employer eligibility, the role, wages, recruitment steps, documentation, and government decisions.",
+          faq3q: "Should I pay a recruiter for an LMIA job?",
+          faq3a: "Be extremely cautious. Paying for a job offer is a major red flag. Rules differ by province; if you suspect wrongdoing, do not pay and seek advice from official provincial resources.",
+          faq4q: "Can I customize this website for my service/company?",
+          faq4a: "Yes. You can change brand name, colors, add a real job feed, add a lead form that emails you, and publish it to a domain.",
+          contactTitle: "Contact",
+          contactSubtitle: "In this demo, the form doesn’t send email—use it as UI for now.",
+          contactBoxT: "What to include",
+          contactBoxB: "Desired role, city/province, your status, experience years, and your earliest start date.",
+          contactBox2T: "Response time",
+          contactBox2B: "Set expectations here (e.g., 24–48 hours). Add WhatsApp/WeChat later if needed.",
+          name: "Name",
+          message: "Message",
+          send: "Save message (demo)",
+          clearSavedMessages: "Clear saved messages",
+          contactNote: "Demo behavior: messages are stored only in your browser (localStorage), so you can test the UX without a backend.",
+          footerBadge: "Demo site",
+          footerBadge2: "Replace with your brand",
+          footerText: "This page is for general information and planning only. It is not legal advice and not affiliated with the Government of Canada. Always verify with official sources and qualified professionals.",
+          backToTop: "Back to top",
+          wipeLocal: "Wipe local data"
+        },
+        ko: {
+          brandTitle: "LMIA 일자리 찾기",
+          brandSubtitle: "캐나다 • 외국인 구직자",
+          navJobs: "채용",
+          navHow: "진행 흐름",
+          navResources: "자료",
+          navFaq: "FAQ",
+          navContact: "문의",
+          viewSaved: "저장됨",
+          kicker: "LMIA 가능성이 있는 역할을 찾고, 지원 후보를 정리하세요.",
+          heroTitle: "캐나다 LMIA 가능 일자리, 더 빠르고 안전하게 찾기.",
+          heroLede: "검색/필터로 범위를 좁히고, 관심 공고를 브라우저에 저장하세요. 사기 방지 체크리스트로 시간과 비용 낭비를 줄입니다. (정부 사이트 아님)",
+          searchBtn: "검색",
+          resetBtn: "초기화",
+          statResults: "개 결과",
+          statSaved: "개 저장",
+          statUpdated: "업데이트",
+          disclaimerBadge: "법률 자문 아님",
+          getChecklist: "체크리스트 보기",
+          heroNote: "팁: LMIA는 ‘고용주 주도’ 절차예요. (1) 직무 적합도 (2) 서류 완성도 (3) 고용주의 준비도가 핵심입니다.",
+          safetyTitle: "사기 방지 빠른 체크",
+          safetyTiny: "결제 전 꼭 확인하세요.",
+          scam1t: "‘잡오퍼’를 돈 주고 사지 마세요.",
+          scam1b: "주(Province)별로 구직자에게 수수료를 받는 행위가 불법인 경우가 많습니다.",
+          scam2t: "고용주 실체를 검증하세요.",
+          scam2b: "사업자/주소/웹사이트/면접관 실명과 연락처를 확인하세요.",
+          scam3t: "절차를 구체적으로 물어보세요.",
+          scam3b: "LMIA/워크퍼밋 단계, 일정, 정부 수수료 부담 주체를 확인하세요.",
+          scam4t: "여권은 절대 맡기지 마세요.",
+          scam4b: "정상적인 고용주/에이전시는 여권을 보관하지 않습니다.",
+          safetyNote: "원하면 회사명/로고/브랜드 컬러/실제 공고 피드(API)까지 연결한 ‘실전 버전’으로 확장 가능해요.",
+          jobsTitle: "채용 보드 (데모 공고)",
+          jobsSubtitle: "검색/필터 후, 지원할 공고를 저장하세요.",
+          dataNote: "샘플 데이터",
+          exportSaved: "저장 내보내기",
+          fProvince: "주(Province)",
+          fCategory: "분야",
+          fMinPay: "최소 시급 (CAD)",
+          fRemote: "근무 형태",
+          any: "전체",
+          styleOnsite: "현장",
+          styleHybrid: "하이브리드",
+          styleRemote: "리모트",
+          jobsNote: "‘진짜 공고’로 만들려면 공고 출처(시트/Airtable/API/파트너 고용주)를 알려주면 연결해줄게요.",
+          howTitle: "LMIA 구직이 보통 흘러가는 방식",
+          howSubtitle: "상황/프로그램에 따라 달라질 수 있어요.",
+          howCard1t: "1) 직무/지역 타겟팅",
+          howCard1b: "현실적인 직무를 정하고, 이력서를 맞춤화하고, 수요가 있는 지역에 집중하세요.",
+          howCard1l1: "가능하면 NOC 코드를 활용하세요.",
+          howCard1l2: "증빙 폴더(자격증/레퍼런스/포트폴리오)를 준비하세요.",
+          howCard1l3: "복붙 이력서로 무작정 뿌리지 마세요.",
+          howCard2t: "2) 고용주의 준비도가 중요",
+          howCard2b: "LMIA는 고용주가 주도합니다. 적합도와 서류가 명확해야 진행 가능성이 올라가요.",
+          howCard2l1: "과거 LMIA 지원 경험이 있는지 물어보세요.",
+          howCard2l2: "업무/임금/근무지/시작일을 명확히 하세요.",
+          howCard2l3: "현재 체류/비자 상태를 투명하게 공유하세요.",
+          howCard3t: "3) 지원 패키지",
+          howCard3b: "정리된 패키지는 신뢰를 높이고 왕복 커뮤니케이션을 줄여요.",
+          howCard3l1: "캐나다식 이력서 + 맞춤 커버레터",
+          howCard3l2: "LMIA 준비도 1페이지(소개/적합 근거/가능 일정)",
+          howCard3l3: "프로 이메일 + LinkedIn",
+          howCard4t: "4) 파이프라인 운영",
+          howCard4b: "지원/팔로업을 기록하고 개선하세요. 이 페이지는 저장/내보내기로 후보 관리가 됩니다.",
+          howCard4l1: "5–7일 후 정중히 팔로업",
+          howCard4l2: "좋은 공고를 저장하고 요구사항 비교",
+          howCard4l3: "매번 사기 체크리스트 적용",
+          resTitle: "추가할 수 있는 자료(스타터 킷)",
+          resSubtitle: "공식 자문을 ‘가장하지 않고’, 실무적으로 쓸 수 있게 작성된 섹션입니다.",
+          res1t: "사기 예방",
+          res1b: "자주 나오는 레드플래그와 1차 통화 질문들.",
+          resRedFlags: "레드플래그",
+          resRedFlagsV: "선결제 요구, 오늘 결제 압박, 주소/면접 없음, 허술한 계약서.",
+          resGoodSigns: "좋은 신호",
+          resGoodSignsV: "업무/임금/일정이 구체적, 현실적인 타임라인, 공식 도메인 이메일.",
+          res2t: "이력서/아웃리치 템플릿",
+          res2b: "나중에 PDF/예시를 넣기 좋은 공간이에요.",
+          res2l1: "캐나다식 이력서 체크리스트",
+          res2l2: "팔로업 이메일 스크립트",
+          res2l3: "LMIA 준비도 1페이지 템플릿",
+          res3t: "주(Province)별 빠른 메모",
+          res3b: "서비스가 집중하는 지역(예: AB/ON/BC)과 이유를 적을 수 있어요.",
+          res3l1: "앨버타: 서비스/기술직/물류(상황별 상이)",
+          res3l2: "온타리오: GTA 서비스/헬스케어 지원(상황별 상이)",
+          res3l3: "BC: 관광/서비스/케어 역할(상황별 상이)",
+          res4t: "뉴스레터(선택)",
+          res4b: "실전 버전에서는 Mailchimp/Brevo에 연결합니다. 데모는 로컬 저장만 됩니다.",
+          email: "이메일",
+          subscribe: "구독",
+          clear: "지우기",
+          newsletterNote: "개인정보 안내: 데모는 이메일을 브라우저(localStorage)에만 저장합니다.",
+          faqTitle: "FAQ",
+          faqSubtitle: "일반 정보 수준의 짧은 답변입니다.",
+          faq1q: "이게 캐나다 정부 공식 사이트인가요?",
+          faq1a: "아니요. 이 페이지는 구직 정리/사기 예방을 돕는 도구입니다. 공식 출처와 자격 있는 전문가를 통해 확인하세요.",
+          faq2q: "LMIA나 워크퍼밋을 보장할 수 있나요?",
+          faq2a: "어느 누구도 승인 보장은 할 수 없습니다. 고용주/직무/임금/모집 절차/서류/정부 판단에 따라 달라집니다.",
+          faq3q: "LMIA 일자리라고 하면서 돈을 요구해요. 내야 하나요?",
+          faq3a: "매우 위험 신호입니다. 주(Province)별 규정이 다르며, 의심되면 결제하지 말고 공식 기관/자료를 통해 확인하세요.",
+          faq4q: "이 웹사이트를 내 서비스/회사용으로 커스터마이징할 수 있나요?",
+          faq4a: "가능합니다. 브랜드 변경, 실제 공고 연동, 문의 폼 이메일 전송, 도메인 배포까지 확장할 수 있어요.",
+          contactTitle: "문의",
+          contactSubtitle: "데모에서는 이메일 전송이 되지 않고 UI 테스트용으로 저장만 됩니다.",
+          contactBoxT: "이렇게 적어주세요",
+          contactBoxB: "희망 직무, 도시/주, 현재 상태, 경력, 가능한 시작일.",
+          contactBox2T: "응답 시간",
+          contactBox2B: "예상 응답 시간(예: 24–48시간)을 적어두세요. WhatsApp/WeChat도 추가 가능.",
+          name: "이름",
+          message: "메시지",
+          send: "메시지 저장(데모)",
+          clearSavedMessages: "저장된 메시지 삭제",
+          contactNote: "데모 동작: 메시지는 브라우저(localStorage)에만 저장됩니다. 백엔드 없이 UX를 확인할 수 있어요.",
+          footerBadge: "데모 사이트",
+          footerBadge2: "브랜드로 교체 가능",
+          footerText: "이 페이지는 일반 정보/계획 용도이며 법률 자문이 아니고 캐나다 정부와 무관합니다. 공식 출처와 전문가를 통해 확인하세요.",
+          backToTop: "맨 위로",
+          wipeLocal: "로컬 데이터 삭제"
+        }
+      };
+
+      const $ = (sel) => document.querySelector(sel);
+      const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+      const STORAGE = {
+        lang: "lmia_lang",
+        saved: "lmia_saved_jobs",
+        newsletter: "lmia_newsletter_email",
+        messages: "lmia_contact_messages"
+      };
+
+      const state = {
+        lang: "en",
+        saved: new Set(),
+        query: "",
+        province: "",
+        category: "",
+        minPay: "",
+        style: ""
+      };
+
+      function fmtMoney(n){
+        return new Intl.NumberFormat(undefined, { style: "currency", currency: "CAD", maximumFractionDigits: 0 }).format(n);
+      }
+      function toast(msg){
+        const t = $("#toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        window.clearTimeout(toast._id);
+        toast._id = window.setTimeout(() => t.classList.remove("show"), 2600);
+      }
+      function load(){
+        try{
+          const lang = localStorage.getItem(STORAGE.lang);
+          if(lang === "en" || lang === "ko") state.lang = lang;
+        }catch{}
+        try{
+          const saved = JSON.parse(localStorage.getItem(STORAGE.saved) || "[]");
+          if(Array.isArray(saved)) state.saved = new Set(saved);
+        }catch{}
+        try{
+          const em = localStorage.getItem(STORAGE.newsletter);
+          if(em) $("#newsletterEmail").value = em;
+        }catch{}
+      }
+      function persistSaved(){
+        try{ localStorage.setItem(STORAGE.saved, JSON.stringify(Array.from(state.saved))); }catch{}
+        $("#statSaved").textContent = String(state.saved.size);
+      }
+      function applyI18n(){
+        document.documentElement.lang = state.lang === "ko" ? "ko" : "en";
+        const dict = i18n[state.lang];
+        $$("[data-i18n]").forEach(el => {
+          const key = el.getAttribute("data-i18n");
+          if(dict[key]) el.textContent = dict[key];
+        });
+      }
+      function unique(list, key){
+        return Array.from(new Set(list.map(x => x[key]).filter(Boolean))).sort();
+      }
+
+      function matches(job){
+        const q = state.query.trim().toLowerCase();
+        if(q){
+          const hay = [
+            job.title, job.company, job.city, job.province, job.category,
+            job.style, job.lmia, job.summary, job.notes, job.id
+          ].join(" ").toLowerCase();
+          if(!hay.includes(q)) return false;
+        }
+        if(state.province && job.province !== state.province) return false;
+        if(state.category && job.category !== state.category) return false;
+        if(state.style && job.style !== state.style) return false;
+        if(state.minPay){
+          const min = Number(state.minPay);
+          if(Number.isFinite(min) && job.pay < min) return false;
+        }
+        return true;
+      }
+
+      function jobCard(job){
+        const saved = state.saved.has(job.id);
+        const el = document.createElement("article");
+        el.className = "job";
+        el.innerHTML = `
+          <div class="job-head">
+            <div>
+              <h4>${escapeHtml(job.title)}</h4>
+              <div class="company">${escapeHtml(job.company)} • ${escapeHtml(job.city)}, ${escapeHtml(job.province)}</div>
+            </div>
+            <span class="chip" title="LMIA note"><strong>LMIA</strong> ${escapeHtml(job.lmia)}</span>
+          </div>
+          <div class="meta" aria-label="Job meta">
+            <span class="chip"><strong>${escapeHtml(job.category)}</strong></span>
+            <span class="chip"><strong>${escapeHtml(job.style)}</strong></span>
+            <span class="chip"><strong>${fmtMoney(job.pay)}</strong> /h</span>
+            <span class="chip" title="Posted date"><strong>${escapeHtml(job.posted)}</strong></span>
+          </div>
+          <div class="job-actions">
+            <button type="button" class="primary" data-act="view">${state.lang === "ko" ? "자세히" : "Details"}</button>
+            <button type="button" data-act="save">${saved ? (state.lang === "ko" ? "저장됨" : "Saved") : (state.lang === "ko" ? "저장" : "Save")}</button>
+          </div>
+        `;
+        el.querySelector('[data-act="view"]').addEventListener("click", () => openJob(job.id));
+        el.querySelector('[data-act="save"]').addEventListener("click", (e) => {
+          toggleSave(job.id);
+          e.currentTarget.textContent = state.saved.has(job.id) ? (state.lang === "ko" ? "저장됨" : "Saved") : (state.lang === "ko" ? "저장" : "Save");
+        });
+        return el;
+      }
+
+      function render(){
+        const list = JOBS.filter(matches).sort((a,b) => b.posted.localeCompare(a.posted));
+        const box = $("#results");
+        box.innerHTML = "";
+        list.forEach(job => box.appendChild(jobCard(job)));
+        $("#statCount").textContent = String(list.length);
+      }
+
+      function openJob(id){
+        const job = JOBS.find(j => j.id === id);
+        if(!job) return;
+        $("#modalTitle").textContent = job.title;
+        $("#modalCompany").textContent = `${job.company} • ${job.city}, ${job.province}`;
+        $("#modalDesc").textContent = job.summary + (job.notes ? `\n\n${job.notes}` : "");
+        $("#modalLink").href = job.link || "#";
+        $("#modalLink").textContent = state.lang === "ko" ? "외부 공고 열기" : "Open external listing";
+        $("#modalSaveBtn").textContent = state.saved.has(job.id) ? (state.lang === "ko" ? "저장됨" : "Saved") : (state.lang === "ko" ? "저장" : "Save");
+        $("#modalSaveBtn").onclick = () => {
+          toggleSave(job.id);
+          $("#modalSaveBtn").textContent = state.saved.has(job.id) ? (state.lang === "ko" ? "저장됨" : "Saved") : (state.lang === "ko" ? "저장" : "Save");
+        };
+        $("#modalCopyBtn").onclick = async () => {
+          const text = buildJobSummary(job);
+          await copyToClipboard(text);
+          toast(state.lang === "ko" ? "요약을 복사했어요." : "Copied summary.");
+        };
+
+        const pairs = [
+          { k: state.lang === "ko" ? "카테고리" : "Category", v: job.category },
+          { k: state.lang === "ko" ? "근무 형태" : "Work style", v: job.style },
+          { k: state.lang === "ko" ? "시급" : "Pay", v: `${fmtMoney(job.pay)} /h` },
+          { k: state.lang === "ko" ? "게시일" : "Posted", v: job.posted },
+          { k: "LMIA", v: job.lmia },
+          { k: state.lang === "ko" ? "ID" : "ID", v: job.id }
+        ];
+        const grid = $("#modalGrid");
+        grid.innerHTML = "";
+        pairs.forEach(p => {
+          const d = document.createElement("div");
+          d.className = "kv";
+          d.innerHTML = `<div class="k">${escapeHtml(p.k)}</div><div class="v">${escapeHtml(String(p.v))}</div>`;
+          grid.appendChild(d);
+        });
+        const dlg = $("#jobDialog");
+        if(typeof dlg.showModal === "function") dlg.showModal();
+        else toast(state.lang === "ko" ? "브라우저가 모달을 지원하지 않아요." : "Your browser does not support dialogs.");
+      }
+
+      function closeJob(){
+        const dlg = $("#jobDialog");
+        if(dlg.open) dlg.close();
+      }
+
+      function toggleSave(id){
+        if(state.saved.has(id)) state.saved.delete(id);
+        else state.saved.add(id);
+        persistSaved();
+      }
+
+      function buildJobSummary(job){
+        const lines = [
+          `Title: ${job.title}`,
+          `Company: ${job.company}`,
+          `Location: ${job.city}, ${job.province}`,
+          `Category: ${job.category}`,
+          `Work style: ${job.style}`,
+          `Pay: ${fmtMoney(job.pay)}/h`,
+          `LMIA note: ${job.lmia}`,
+          `Posted: ${job.posted}`,
+          `Link: ${job.link || "-"}`,
+          "",
+          `Summary: ${job.summary}`,
+          job.notes ? `Notes: ${job.notes}` : ""
+        ].filter(Boolean);
+        return lines.join("\n");
+      }
+
+      async function copyToClipboard(text){
+        try{
+          await navigator.clipboard.writeText(text);
+          return true;
+        }catch{
+          // Fallback
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try{ document.execCommand("copy"); }catch{}
+          ta.remove();
+          return true;
+        }
+      }
+
+      function escapeHtml(str){
+        return String(str)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;")
+          .replaceAll('"', "&quot;")
+          .replaceAll("'", "&#039;");
+      }
+
+      function initFilters(){
+        const provs = unique(JOBS, "province");
+        const cats = unique(JOBS, "category");
+        const provSel = $("#province");
+        const catSel = $("#category");
+        provs.forEach(p => {
+          const o = document.createElement("option");
+          o.value = p;
+          o.textContent = p;
+          provSel.appendChild(o);
+        });
+        cats.forEach(c => {
+          const o = document.createElement("option");
+          o.value = c;
+          o.textContent = c;
+          catSel.appendChild(o);
+        });
+        const latest = JOBS.map(j => j.posted).sort().at(-1) || "—";
+        $("#statUpdated").textContent = latest;
+      }
+
+      function applyStateFromUI(){
+        state.query = $("#q").value || "";
+        state.province = $("#province").value || "";
+        state.category = $("#category").value || "";
+        state.minPay = $("#minPay").value || "";
+        state.style = $("#style").value || "";
+      }
+
+      function resetUI(){
+        $("#q").value = "";
+        $("#province").value = "";
+        $("#category").value = "";
+        $("#minPay").value = "";
+        $("#style").value = "";
+        applyStateFromUI();
+        render();
+      }
+
+      function exportSaved(){
+        const savedJobs = JOBS.filter(j => state.saved.has(j.id));
+        const rows = savedJobs.map(j => ({
+          id: j.id,
+          title: j.title,
+          company: j.company,
+          city: j.city,
+          province: j.province,
+          category: j.category,
+          style: j.style,
+          pay_cad_per_hour: j.pay,
+          lmia_note: j.lmia,
+          posted: j.posted,
+          link: j.link
+        }));
+        const json = JSON.stringify({ exported_at: new Date().toISOString(), count: rows.length, jobs: rows }, null, 2);
+        copyToClipboard(json);
+        toast(state.lang === "ko" ? "저장 목록 JSON을 복사했어요." : "Copied saved list JSON.");
+      }
+
+      function showSavedOnly(){
+        const savedList = JOBS.filter(j => state.saved.has(j.id));
+        if(savedList.length === 0){
+          toast(state.lang === "ko" ? "저장된 공고가 없어요." : "No saved jobs yet.");
+          return;
+        }
+        $("#results").innerHTML = "";
+        savedList
+          .sort((a,b) => b.posted.localeCompare(a.posted))
+          .forEach(j => $("#results").appendChild(jobCard(j)));
+        $("#statCount").textContent = String(savedList.length);
+        toast(state.lang === "ko" ? "저장된 공고만 보여줘요." : "Showing saved jobs only.");
+      }
+
+      function wipeLocal(){
+        try{
+          localStorage.removeItem(STORAGE.saved);
+          localStorage.removeItem(STORAGE.newsletter);
+          localStorage.removeItem(STORAGE.messages);
+        }catch{}
+        state.saved = new Set();
+        persistSaved();
+        toast(state.lang === "ko" ? "로컬 데이터를 삭제했어요." : "Wiped local data.");
+        render();
+      }
+
+      function setupEvents(){
+        $("#searchBtn").addEventListener("click", () => {
+          applyStateFromUI();
+          render();
+        });
+        $("#resetBtn").addEventListener("click", () => {
+          resetUI();
+          toast(state.lang === "ko" ? "초기화했어요." : "Reset.");
+        });
+        $("#q").addEventListener("keydown", (e) => {
+          if(e.key === "Enter"){
+            applyStateFromUI();
+            render();
+          }
+        });
+        ["province","category","minPay","style"].forEach(id => {
+          $("#"+id).addEventListener("change", () => {
+            applyStateFromUI();
+            render();
+          });
+          $("#"+id).addEventListener("input", () => {
+            applyStateFromUI();
+            render();
+          });
+        });
+        $("#langBtn").addEventListener("click", () => {
+          state.lang = state.lang === "en" ? "ko" : "en";
+          try{ localStorage.setItem(STORAGE.lang, state.lang); }catch{}
+          applyI18n();
+          render();
+          toast(state.lang === "ko" ? "한국어로 전환" : "Switched to English");
+        });
+        $("#exportSavedBtn").addEventListener("click", exportSaved);
+        $("#viewSavedBtn").addEventListener("click", showSavedOnly);
+        $("#wipeBtn").addEventListener("click", wipeLocal);
+        $("#closeModalBtn").addEventListener("click", closeJob);
+        $("#jobDialog").addEventListener("click", (e) => {
+          // close when clicking backdrop
+          const dlg = $("#jobDialog");
+          const rect = dlg.getBoundingClientRect();
+          const inDialog = rect.top <= e.clientY && e.clientY <= rect.bottom && rect.left <= e.clientX && e.clientX <= rect.right;
+          if(!inDialog) closeJob();
+        });
+
+        $("#newsletterBtn").addEventListener("click", () => {
+          const v = ($("#newsletterEmail").value || "").trim();
+          if(!v){
+            toast(state.lang === "ko" ? "이메일을 입력하세요." : "Enter an email.");
+            return;
+          }
+          try{ localStorage.setItem(STORAGE.newsletter, v); }catch{}
+          toast(state.lang === "ko" ? "구독(데모) 저장 완료" : "Saved subscription (demo).");
+        });
+        $("#clearNewsletterBtn").addEventListener("click", () => {
+          $("#newsletterEmail").value = "";
+          try{ localStorage.removeItem(STORAGE.newsletter); }catch{}
+          toast(state.lang === "ko" ? "삭제했어요." : "Cleared.");
+        });
+
+        $("#contactForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          const msg = {
+            name: ($("#name").value || "").trim(),
+            email: ($("#email").value || "").trim(),
+            message: ($("#message").value || "").trim(),
+            at: new Date().toISOString()
+          };
+          if(!msg.name || !msg.email || !msg.message){
+            toast(state.lang === "ko" ? "모든 항목을 입력하세요." : "Please fill all fields.");
+            return;
+          }
+          try{
+            const arr = JSON.parse(localStorage.getItem(STORAGE.messages) || "[]");
+            const next = Array.isArray(arr) ? arr : [];
+            next.unshift(msg);
+            localStorage.setItem(STORAGE.messages, JSON.stringify(next.slice(0, 30)));
+          }catch{}
+          $("#message").value = "";
+          toast(state.lang === "ko" ? "메시지를 저장했어요(데모)." : "Saved message (demo).");
+        });
+        $("#clearMessagesBtn").addEventListener("click", () => {
+          try{ localStorage.removeItem(STORAGE.messages); }catch{}
+          toast(state.lang === "ko" ? "저장된 메시지를 삭제했어요." : "Cleared saved messages.");
+        });
+      }
+
+      // Boot
+      load();
+      applyI18n();
+      initFilters();
+      $("#statSaved").textContent = String(state.saved.size);
+      setupEvents();
+      render();
+    </script>
+  </body>
+</html>
+
